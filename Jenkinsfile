@@ -7,7 +7,7 @@ pipeline {
                     sh '''
                         echo "Checking kubeconfig..."
                         kubectl --kubeconfig="$KUBECONFIG" config get-contexts
-                        kubectl apply -f deployment.yaml
+                        kubectl apply -f deployment.yml
                         kubectl rollout status deployment/my-deployment --timeout=120s
                         kubectl get pods
                     '''
